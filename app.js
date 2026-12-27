@@ -14,7 +14,7 @@ const products = [
     description: "ورد جوري وردي بتنسيق رومانسي",
     price: 245,
     category: "roses",
-    image: "images/IMG_1022.jpeg"
+    image: "images/IMG_1022.JPG"
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ const products = [
     description: "توليب ناعم بألوان هادئة",
     price: 210,
     category: "tulips",
-    image: "images/IMG_1014.jpeg"
+    image: "images/IMG_1014.JPG"
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const products = [
     description: "توليفة من الزهور الموسمية",
     price: 285,
     category: "mixed",
-    image: "images/IMG_1019.jpeg"
+    image: "images/IMG_1019.JPG"
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ const products = [
     description: "باقة جورية بتفاصيل أنيقة",
     price: 320,
     category: "roses",
-    image: "images/IMG_1016.jpeg"
+    image: "images/IMG_1016.JPG"
   },
   {
     id: 5,
@@ -46,7 +46,7 @@ const products = [
     description: "ألوان ربيعية وتوليب منعش",
     price: 195,
     category: "tulips",
-    image: "images/IMG_1018.jpeg"
+    image: "images/IMG_1018.JPG"
   },
   {
     id: 6,
@@ -54,7 +54,7 @@ const products = [
     description: "مزيج فاخر من الورود والزهور",
     price: 275,
     category: "mixed",
-    image: "images/IMG_1023.jpeg"
+    image: "images/IMG_1023.JPG"
   },
   {
     id: 7,
@@ -62,7 +62,7 @@ const products = [
     description: "تنسيق كلاسيكي من الورد",
     price: 230,
     category: "roses",
-    image: "images/IMG_1020.jpeg"
+    image: "images/IMG_1020.JPG"
   },
   {
     id: 8,
@@ -70,7 +70,7 @@ const products = [
     description: "توليب بأناقة بسيطة",
     price: 220,
     category: "tulips",
-    image: "images/IMG_1015.jpeg"
+    image: "images/IMG_1015.JPG"
   }
 ];
 
@@ -106,4 +106,114 @@ try {
   );
 
   if (Array.isArray(savedCart)) {
-    cart = savedCart
+    cart = savedCart.filter(item =>
+      products.some(product => product.id === item.id) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    );
+  }
+} catch {
+  cart = [];
+}
+
+/* أدوات */
+function formatPrice(price) {
+  return `${price.toLocaleString("en-US")} ر.س`;
+}
+
+function saveCart() {
+  localStorage.setItem("fleure-cart", JSON.stringify(cart));
+}
+
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+/* الافتتاحية */
+function startIntro() {
+  if (!intro || !siteShell) return;
+
+  document.body.classList.add("no-scroll");
+
+  const INTRO_DURATION = 5000;
+
+  setTimeout(() => {
+    intro.classList.add("is-finished");
+    siteShell.classList.add("is-visible");
+    document.body.classList.remove("no-scroll");
+  }, INTRO_DURATION);
+}
+
+/* عرض المنتجات */
+function renderProducts(category = "all") {
+  if (!productGrid) return;
+
+  const filteredProducts = category === "all"
+    ? products
+    : products.filter(product => product.category === category);
+
+  productGrid.innerHTML = filteredProducts.map(product => `
+    <article class="product-card" data-id="${product.id}">
+      <div class="product-image">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+
+        <div class="product-bottom">
+          <span class="product-price">
+            ${formatPrice(product.price)}
+          </span>
+
+          <button
+            class="add-to-cart"
+            data-add="${product.id}"
+            type="button"
+          >
+            أضف إلى السلة
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* التصنيفات */
+if (categoryFilters) {
+  categoryFilters.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+
+    if (!button) return;
+
+    categoryFilters.querySelectorAll(".filter-btn")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderProducts(button.dataset.category);
+  });
+}
+
+/* إضافة للسلة */
+if (productGrid) {
+  productGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
+
+    if (!button) return;
+
+    const
