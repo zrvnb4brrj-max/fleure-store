@@ -1,18 +1,18 @@
 
-/* =========================================
-   FLEURÉ — Floral Atelier
-   Store, Cart & WhatsApp Checkout
-========================================= */
+/* =====================================
+   FLEURÉ — FLORAL ATELIER
+   Store & Shopping Experience
+===================================== */
 
-// ضع رقم واتساب المتجر بصيغة دولية دون +
+/* ضع رقم واتساب المتجر بصيغة دولية دون + */
 const WHATSAPP_NUMBER = "";
 
-// المنتجات
+/* المنتجات */
 const products = [
   {
     id: 1,
     name: "روزيتا",
-    desc: "باقة من الورد الجوري الوردي",
+    description: "ورد جوري وردي بتنسيق رومانسي",
     price: 245,
     category: "roses",
     image: "https://images.unsplash.com/photo-1520763185298-1b434c919a10?auto=format&fit=crop&w=900&q=85"
@@ -20,23 +20,23 @@ const products = [
   {
     id: 2,
     name: "بلَش",
-    desc: "توليب ناعم بألوان وردية",
+    description: "توليب ناعم بألوان هادئة",
     price: 210,
     category: "tulips",
-    image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1528913775512-624d24b27b96?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 3,
     name: "ميكس بلوم",
-    desc: "تشكيلة متنوعة من الزهور الموسمية",
+    description: "توليفة من الزهور الموسمية",
     price: 285,
     category: "mixed",
-    image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 4,
     name: "لوف نوت",
-    desc: "جوري فاخر بتفاصيل رومانسية",
+    description: "باقة جورية بتفاصيل أنيقة",
     price: 320,
     category: "roses",
     image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=85"
@@ -44,89 +44,126 @@ const products = [
   {
     id: 5,
     name: "سبرينغ",
-    desc: "توليب بتنسيق ربيعي هادئ",
+    description: "ألوان ربيعية وتوليب منعش",
     price: 195,
     category: "tulips",
-    image: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 6,
     name: "بلَش غاردن",
-    desc: "مزيج من الزهور الوردية والعاجية",
+    description: "مزيج فاخر من الورود والزهور",
     price: 275,
     category: "mixed",
-    image: "https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 7,
     name: "بيور روز",
-    desc: "تنسيق أنيق من الورد الجوري",
+    description: "تنسيق كلاسيكي من الورد",
     price: 230,
     category: "roses",
-    image: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1548094967-e25a127d1e69?auto=format&fit=crop&w=900&q=85"
   },
   {
     id: 8,
     name: "توليب دريم",
-    desc: "باقة توليب بتفاصيل ناعمة",
+    description: "توليب بأناقة بسيطة",
     price: 220,
     category: "tulips",
-    image: "https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=85"
   }
 ];
 
-// أدوات مساعدة
-const $ = (selector, parent = document) =>
-  parent.querySelector(selector);
+/* العناصر */
+const intro = document.getElementById("intro");
+const siteShell = document.getElementById("siteShell");
+const productGrid = document.getElementById("productGrid");
+const categoryFilters = document.getElementById("categoryFilters");
 
-const $$ = (selector, parent = document) =>
-  [...parent.querySelectorAll(selector)];
+const openCartButton = document.getElementById("openCart");
+const closeCartButton = document.getElementById("closeCart");
+const cartDrawer = document.getElementById("cartDrawer");
+const drawerOverlay = document.getElementById("drawerOverlay");
 
-const money = value =>
-  `${Number(value).toLocaleString("en-US")} ر.س`;
+const cartItemsContainer = document.getElementById("cartItems");
+const cartEmpty = document.getElementById("cartEmpty");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
 
-// عناصر الصفحة
-const productGrid = $("#productGrid");
-const cartDrawer = $("#cartDrawer");
-const overlay = $("#overlay");
-const checkoutModal = $("#checkoutModal");
-const cartItems = $("#cartItems");
-const cartCount = $("#cartCount");
-const cartTotal = $("#cartTotal");
-const toast = $("#toast");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const checkoutModal = document.getElementById("checkoutModal");
+const closeCheckout = document.getElementById("closeCheckout");
+const checkoutForm = document.getElementById("checkoutForm");
 
-// السلة
+const toast = document.getElementById("toast");
+
+/* السلة */
 let cart = [];
 
 try {
-  cart = JSON.parse(localStorage.getItem("fleure-cart")) || [];
-  if (!Array.isArray(cart)) cart = [];
+  const savedCart = JSON.parse(
+    localStorage.getItem("fleure-cart") || "[]"
+  );
+
+  if (Array.isArray(savedCart)) {
+    cart = savedCart.filter(item =>
+      products.some(product => product.id === item.id) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    );
+  }
 } catch {
   cart = [];
 }
 
-// التأكد من سلامة عناصر السلة
-cart = cart.filter(item => {
-  return products.some(product => product.id === item.id)
-    && Number.isFinite(Number(item.qty))
-    && Number(item.qty) > 0;
-});
+/* أدوات */
+function formatPrice(price) {
+  return `${price.toLocaleString("en-US")} ر.س`;
+}
 
 function saveCart() {
   localStorage.setItem("fleure-cart", JSON.stringify(cart));
 }
 
-// عرض المنتجات
-function renderProducts(filter = "all") {
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+
+/* الافتتاحية */
+function startIntro() {
+  if (!intro || !siteShell) return;
+
+  document.body.classList.add("no-scroll");
+
+  const INTRO_DURATION = 5000;
+
+  setTimeout(() => {
+    intro.classList.add("is-finished");
+    siteShell.classList.add("is-visible");
+    document.body.classList.remove("no-scroll");
+  }, INTRO_DURATION);
+}
+
+/* عرض المنتجات */
+function renderProducts(category = "all") {
   if (!productGrid) return;
 
-  const filtered = products.filter(product => {
-    return filter === "all" || product.category === filter;
-  });
+  const filteredProducts = category === "all"
+    ? products
+    : products.filter(product => product.category === category);
 
-  productGrid.innerHTML = filtered.map(product => `
-    <article class="product-card">
-
+  productGrid.innerHTML = filteredProducts.map(product => `
+    <article class="product-card" data-id="${product.id}">
       <div class="product-image">
         <img
           src="${product.image}"
@@ -137,345 +174,304 @@ function renderProducts(filter = "all") {
 
       <div class="product-info">
         <h3>${product.name}</h3>
-        <p>${product.desc}</p>
+        <p>${product.description}</p>
 
         <div class="product-bottom">
           <span class="product-price">
-            ${money(product.price)}
+            ${formatPrice(product.price)}
           </span>
 
           <button
             class="add-to-cart"
-            data-id="${product.id}"
+            data-add="${product.id}"
             type="button"
           >
-            أضف للسلة
+            أضف إلى السلة
           </button>
         </div>
       </div>
-
     </article>
   `).join("");
 }
 
-// إضافة منتج
-function addToCart(id) {
-  const product = products.find(item => item.id === id);
-  if (!product) return;
+/* التصنيفات */
+if (categoryFilters) {
+  categoryFilters.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
 
-  const existing = cart.find(item => item.id === id);
+    if (!button) return;
 
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({
-      id: product.id,
-      qty: 1
-    });
-  }
+    categoryFilters.querySelectorAll(".filter-btn")
+      .forEach(item => item.classList.remove("active"));
 
-  saveCart();
-  renderCart();
-  showToast("تمت إضافة الباقة إلى سلتك");
+    button.classList.add("active");
+
+    renderProducts(button.dataset.category);
+  });
 }
 
-// تحديث الكمية
-function updateQuantity(id, change) {
-  const item = cart.find(item => item.id === id);
-  if (!item) return;
+/* إضافة للسلة */
+if (productGrid) {
+  productGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]");
 
-  item.qty += change;
+    if (!button) return;
 
-  if (item.qty <= 0) {
-    cart = cart.filter(item => item.id !== id);
-  }
+    const id = Number(button.dataset.add);
+    const existing = cart.find(item => item.id === id);
 
-  saveCart();
-  renderCart();
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        id,
+        quantity: 1
+      });
+    }
+
+    saveCart();
+    renderCart();
+    showToast("تمت إضافة الباقة إلى سلتك");
+  });
 }
 
-// حذف منتج
-function removeFromCart(id) {
-  cart = cart.filter(item => item.id !== id);
-  saveCart();
-  renderCart();
-  showToast("تم حذف المنتج من السلة");
+/* فتح وإغلاق السلة */
+function openCart() {
+  cartDrawer?.classList.add("open");
+  drawerOverlay?.classList.add("open");
+  document.body.classList.add("no-scroll");
 }
 
-// حساب الإجمالي
-function getCartTotal() {
-  return cart.reduce((total, item) => {
-    const product = products.find(product => product.id === item.id);
-    return total + (product ? product.price * item.qty : 0);
-  }, 0);
+function closeCart() {
+  cartDrawer?.classList.remove("open");
+  drawerOverlay?.classList.remove("open");
+  document.body.classList.remove("no-scroll");
 }
 
-// عرض السلة
+openCartButton?.addEventListener("click", openCart);
+closeCartButton?.addEventListener("click", closeCart);
+drawerOverlay?.addEventListener("click", closeCart);
+
+/* تحديث السلة */
 function renderCart() {
-  if (!cartItems) return;
-
   const totalQuantity = cart.reduce(
-    (sum, item) => sum + item.qty,
+    (sum, item) => sum + item.quantity,
     0
   );
+
+  const totalPrice = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
 
   if (cartCount) {
     cartCount.textContent = totalQuantity;
   }
 
-  if (cart.length === 0) {
-    cartItems.innerHTML = `
-      <div class="empty-cart">
-        <p>سلتك فارغة حاليًا</p>
-        <p>اكتشف تشكيلتنا واختر باقتك المفضلة.</p>
-      </div>
-    `;
-  } else {
-    cartItems.innerHTML = cart.map(item => {
-      const product = products.find(
-        product => product.id === item.id
-      );
+  if (cartTotal) {
+    cartTotal.textContent = formatPrice(totalPrice);
+  }
+
+  if (cartEmpty) {
+    cartEmpty.style.display = cart.length ? "none" : "flex";
+  }
+
+  if (cartItemsContainer) {
+    cartItemsContainer.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
 
       if (!product) return "";
 
       return `
-        <div class="cart-item">
+        <div class="cart-item" data-cart-id="${item.id}">
+          <img src="${product.image}" alt="${product.name}">
 
-          <img
-            src="${product.image}"
-            alt="${product.name}"
-          >
-
-          <div class="cart-item-info">
+          <div>
             <h3>${product.name}</h3>
-
-            <p>${money(product.price)}</p>
+            <p>${formatPrice(product.price * item.quantity)}</p>
 
             <div class="quantity-controls">
-
               <button
                 type="button"
-                class="quantity-decrease"
-                data-id="${product.id}"
-                aria-label="تقليل الكمية"
-              >−</button>
-
-              <span>${item.qty}</span>
-
-              <button
-                type="button"
-                class="quantity-increase"
-                data-id="${product.id}"
+                data-increase="${item.id}"
                 aria-label="زيادة الكمية"
               >+</button>
 
+              <span>${item.quantity}</span>
+
+              <button
+                type="button"
+                data-decrease="${item.id}"
+                aria-label="تقليل الكمية"
+              >−</button>
+
+              <button
+                type="button"
+                class="remove-item"
+                data-remove="${item.id}"
+              >حذف</button>
             </div>
-
-            <button
-              type="button"
-              class="remove-item"
-              data-id="${product.id}"
-            >
-              حذف
-            </button>
           </div>
-
         </div>
       `;
     }).join("");
   }
 
-  if (cartTotal) {
-    cartTotal.textContent = money(getCartTotal());
+  if (checkoutBtn) {
+    checkoutBtn.disabled = cart.length === 0;
+    checkoutBtn.style.opacity = cart.length ? "1" : ".5";
   }
 }
 
-// الرسائل الصغيرة
-let toastTimer;
-
-function showToast(message) {
-  if (!toast) return;
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2800);
-}
-
-// فتح السلة
-function openCart() {
-  cartDrawer?.classList.add("active");
-  overlay?.classList.add("active");
-  document.body.style.overflow = "hidden";
-}
-
-// إغلاق السلة
-function closeCart() {
-  cartDrawer?.classList.remove("active");
-  overlay?.classList.remove("active");
-  document.body.style.overflow = "";
-}
-
-// فتح نافذة الطلب
-function openCheckout() {
-  if (cart.length === 0) {
-    showToast("أضف باقة إلى السلة أولًا");
-    return;
-  }
-
-  closeCart();
-  checkoutModal?.classList.add("active");
-  document.body.style.overflow = "hidden";
-}
-
-// إغلاق نافذة الطلب
-function closeCheckout() {
-  checkoutModal?.classList.remove("active");
-  document.body.style.overflow = "";
-}
-
-// فلاتر المنتجات
-$("#filters")?.addEventListener("click", event => {
-  const button = event.target.closest("[data-filter]");
-  if (!button) return;
-
-  $$(".filter-btn").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-
-  renderProducts(button.dataset.filter);
-});
-
-// إضافة المنتجات
-productGrid?.addEventListener("click", event => {
-  const button = event.target.closest(".add-to-cart");
-  if (!button) return;
-
-  addToCart(Number(button.dataset.id));
-});
-
-// التحكم بالسلة
-cartItems?.addEventListener("click", event => {
-  const increase = event.target.closest(".quantity-increase");
-  const decrease = event.target.closest(".quantity-decrease");
-  const remove = event.target.closest(".remove-item");
+/* التحكم بالكميات */
+cartItemsContainer?.addEventListener("click", event => {
+  const increase = event.target.closest("[data-increase]");
+  const decrease = event.target.closest("[data-decrease]");
+  const remove = event.target.closest("[data-remove]");
 
   if (increase) {
-    updateQuantity(Number(increase.dataset.id), 1);
+    const item = cart.find(
+      item => item.id === Number(increase.dataset.increase)
+    );
+
+    if (item) item.quantity++;
   }
 
   if (decrease) {
-    updateQuantity(Number(decrease.dataset.id), -1);
+    const id = Number(decrease.dataset.decrease);
+    const item = cart.find(item => item.id === id);
+
+    if (item) {
+      item.quantity--;
+
+      if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id);
+      }
+    }
   }
 
   if (remove) {
-    removeFromCart(Number(remove.dataset.id));
+    const id = Number(remove.dataset.remove);
+    cart = cart.filter(item => item.id !== id);
+    showToast("تم حذف الباقة من السلة");
   }
+
+  saveCart();
+  renderCart();
 });
 
-// أزرار السلة
-$("#cartOpen")?.addEventListener("click", openCart);
-$("#cartClose")?.addEventListener("click", closeCart);
-
-$("#checkoutOpen")?.addEventListener(
-  "click",
-  openCheckout
-);
-
-$("#modalClose")?.addEventListener(
-  "click",
-  closeCheckout
-);
-
-overlay?.addEventListener("click", closeCart);
-
-// إغلاق النوافذ بزر Escape
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeCart();
-    closeCheckout();
+/* نافذة الطلب */
+function openCheckout() {
+  if (!cart.length) {
+    showToast("أضف باقة إلى السلة أولاً");
+    return;
   }
-});
 
-// القائمة على الجوال
-const menuToggle = $("#menuToggle");
-const navLinks = $("#navLinks");
-
-menuToggle?.addEventListener("click", () => {
-  navLinks?.classList.toggle("active");
-});
-
-navLinks?.addEventListener("click", event => {
-  if (event.target.closest("a")) {
-    navLinks.classList.remove("active");
-  }
-});
-
-// تجهيز رسالة الطلب
-function createOrderMessage(formData) {
-  const name = formData.get("name")?.trim() || "";
-  const phone = formData.get("phone")?.trim() || "";
-  const city = formData.get("city")?.trim() || "";
-  const address = formData.get("address")?.trim() || "";
-  const note = formData.get("note")?.trim() || "";
-
-  const lines = cart.map(item => {
-    const product = products.find(
-      product => product.id === item.id
-    );
-
-    if (!product) return "";
-
-    return `• ${product.name} — الكمية: ${item.qty} — ${money(product.price * item.qty)}`;
-  }).filter(Boolean);
-
-  return [
-    "طلب جديد من FLEURÉ",
-    "",
-    "تفاصيل المنتجات:",
-    ...lines,
-    "",
-    `الإجمالي: ${money(getCartTotal())}`,
-    "",
-    "بيانات العميل:",
-    `الاسم: ${name}`,
-    `الجوال: ${phone}`,
-    `المدينة: ${city}`,
-    `العنوان: ${address}`,
-    `ملاحظة: ${note || "لا يوجد"}`
-  ].join("\n");
+  checkoutModal?.classList.add("open");
+  document.body.classList.add("no-scroll");
 }
 
-// إرسال الطلب عبر واتساب
-$("#checkoutForm")?.addEventListener("submit", event => {
+function closeCheckoutModal() {
+  checkoutModal?.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+
+checkoutBtn?.addEventListener("click", openCheckout);
+closeCheckout?.addEventListener("click", closeCheckoutModal);
+
+checkoutModal?.addEventListener("click", event => {
+  if (event.target === checkoutModal) {
+    closeCheckoutModal();
+  }
+});
+
+/* إرسال الطلب */
+checkoutForm?.addEventListener("submit", event => {
   event.preventDefault();
 
-  if (cart.length === 0) {
+  if (!cart.length) {
     showToast("السلة فارغة");
-    closeCheckout();
     return;
   }
 
   if (!WHATSAPP_NUMBER.trim()) {
-    showToast("أضف رقم واتساب المتجر داخل app.js أولًا");
+    showToast("أضف رقم واتساب المتجر في app.js أولاً");
     return;
   }
 
-  const formData = new FormData(event.currentTarget);
-  const message = createOrderMessage(formData);
+  const formData = new FormData(checkoutForm);
 
-  const whatsappURL =
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const customer = {
+    name: formData.get("name").trim(),
+    phone: formData.get("phone").trim(),
+    city: formData.get("city").trim(),
+    address: formData.get("address").trim(),
+    note: formData.get("note").trim()
+  };
 
-  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  const itemsText = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+
+    return product
+      ? `• ${product.name} × ${item.quantity} — ${formatPrice(product.price * item.quantity)}`
+      : "";
+  }).filter(Boolean).join("\n");
+
+  const total = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
+
+  const message = `
+طلب جديد من متجر FLEURÉ
+
+الاسم: ${customer.name}
+الجوال: ${customer.phone}
+المدينة: ${customer.city}
+العنوان: ${customer.address}
+
+تفاصيل الطلب:
+${itemsText}
+
+الإجمالي: ${formatPrice(total)}
+
+ملاحظة:
+${customer.note || "لا توجد"}
+  `.trim();
+
+  const phone = WHATSAPP_NUMBER.replace(/\D/g, "");
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank", "noopener,noreferrer");
+
+  closeCheckoutModal();
 });
 
-// تشغيل المتجر
+/* زر التنسيق الخاص */
+const customWhatsApp = document.getElementById("customWhatsApp");
+
+customWhatsApp?.addEventListener("click", event => {
+  if (!WHATSAPP_NUMBER.trim()) {
+    event.preventDefault();
+    showToast("رقم واتساب المتجر غير مضاف حالياً");
+    return;
+  }
+
+  customWhatsApp.href =
+    `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=` +
+    encodeURIComponent("مرحباً FLEURÉ، أود طلب تنسيق زهور خاص.");
+});
+
+/* إغلاق النوافذ بزر Escape */
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeCart();
+    closeCheckoutModal();
+  }
+});
+
+/* تشغيل المتجر */
 renderProducts();
 renderCart();
+startIntro();
