@@ -54,7 +54,6 @@ try {
 const money = n => `${n.toLocaleString("en-US")} ر.س`;
 const find = id => products.find(p => p.id === id);
 const total = () => cart.reduce((s, i) => s + find(i.id).price * i.quantity, 0);
-const lock = on => document.body.classList.toggle("no-scroll", on);
 
 let timer;
 
@@ -151,22 +150,38 @@ $("cartItems").onclick = e => {
   renderCart();
 };
 
+// التحكم في السلة
 function drawer(open) {
   $("cartDrawer").classList.toggle("open", open);
   $("drawerOverlay").classList.toggle("open", open);
-  lock(open);
+  updateScrollLock();
 }
 
+// التحكم في نافذة الطلب
 function modal(open) {
   $("checkoutModal").classList.toggle("open", open);
-  lock(open);
+  updateScrollLock();
+}
+
+// منع التمرير فقط إذا كانت السلة أو نافذة الطلب مفتوحة
+function updateScrollLock() {
+  const cartOpen = $("cartDrawer").classList.contains("open");
+  const modalOpen = $("checkoutModal").classList.contains("open");
+
+  document.body.classList.toggle("no-scroll", cartOpen || modalOpen);
 }
 
 $("openCart").onclick = () => drawer(true);
 
 $("closeCart").onclick = $("drawerOverlay").onclick = () => drawer(false);
 
-$("checkoutBtn").onclick = () => modal(true);
+// إغلاق السلة تلقائياً وفتح نموذج الطلب
+$("checkoutBtn").onclick = () => {
+  if (!cart.length) return;
+
+  drawer(false);
+  modal(true);
+};
 
 $("closeCheckout").onclick = () => modal(false);
 
@@ -228,5 +243,5 @@ setTimeout(() => {
   window.scrollTo(0, 0);
   $("intro").classList.add("is-finished");
   $("siteShell").classList.add("is-visible");
-  lock(false);
+  updateScrollLock();
 }, 5000);
