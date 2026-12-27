@@ -180,6 +180,32 @@ button {
   min-height: 100%;
   overflow: hidden;
   order: 2;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, #f8eee8 0%, #e9d9d0 58%, #d8c4b9 100%);
+}
+
+/* Three dimensional stage */
+
+.hero-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.hero-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.hero-3d canvas:focus {
+  outline: none;
 }
 
 .hero-image {
@@ -190,11 +216,21 @@ button {
   object-fit: cover;
   object-position: center 48%;
   filter: saturate(.82);
+  z-index: 1;
+  transition: opacity .8s ease;
+}
+
+/* Hide fallback only when 3D is ready */
+
+.hero-image-wrap.is-3d-ready .hero-image {
+  opacity: 0;
 }
 
 .hero-image-shade {
   position: absolute;
   inset: 0;
+  z-index: 3;
+  pointer-events: none;
   background:
     linear-gradient(90deg, rgba(43,27,31,.12), transparent 45%),
     linear-gradient(0deg, rgba(35,23,27,.3), transparent 24%);
@@ -205,17 +241,21 @@ button {
   bottom: 27px;
   left: 7%;
   right: 7%;
+  z-index: 4;
   display: flex;
   justify-content: space-between;
   color: #fff;
   font: 9px var(--latin);
   letter-spacing: .17em;
+  pointer-events: none;
 }
 
 .hero-content {
   align-self: center;
   padding: 60px 13% 75px 9%;
   order: 1;
+  position: relative;
+  z-index: 2;
 }
 
 .eyebrow {
@@ -304,6 +344,7 @@ button {
   font: 11px var(--latin);
   letter-spacing: .12em;
   color: #8d7778;
+  z-index: 5;
 }
 
 .hero-index span {
@@ -1111,6 +1152,10 @@ button {
     order: 1;
     height: 390px;
     min-height: 0;
+  }
+
+  .hero-3d {
+    touch-action: pan-y;
   }
 
   .hero-content {
