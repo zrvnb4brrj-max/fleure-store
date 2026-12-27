@@ -216,4 +216,69 @@ if (productGrid) {
 
     if (!button) return;
 
-    const
+    const id = Number(button.dataset.add);
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({
+        id,
+        quantity: 1
+      });
+    }
+
+    saveCart();
+    renderCart();
+    showToast("تمت إضافة الباقة إلى سلتك");
+  });
+}
+
+/* فتح وإغلاق السلة */
+function openCart() {
+  cartDrawer?.classList.add("open");
+  drawerOverlay?.classList.add("open");
+  document.body.classList.add("no-scroll");
+}
+
+function closeCart() {
+  cartDrawer?.classList.remove("open");
+  drawerOverlay?.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+
+openCartButton?.addEventListener("click", openCart);
+closeCartButton?.addEventListener("click", closeCart);
+drawerOverlay?.addEventListener("click", closeCart);
+
+/* تحديث السلة */
+function renderCart() {
+  const totalQuantity = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  const totalPrice = cart.reduce((sum, item) => {
+    const product = products.find(p => p.id === item.id);
+    return sum + (product ? product.price * item.quantity : 0);
+  }, 0);
+
+  if (cartCount) {
+    cartCount.textContent = totalQuantity;
+  }
+
+  if (cartTotal) {
+    cartTotal.textContent = formatPrice(totalPrice);
+  }
+
+  if (cartEmpty) {
+    cartEmpty.style.display = cart.length ? "none" : "flex";
+  }
+
+  if (cartItemsContainer) {
+    cartItemsContainer.innerHTML = cart.map(item => {
+      const product = products.find(p => p.id === item.id);
+
+      if (!product) return "";
+
+      return `
