@@ -6,13 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <title>FLEURÉ | Floral Atelier</title>
-  <meta name="description" content="FLEURÉ، تجربة زهور فاخرة تجمع بين جمال الطبيعة والتصميم المعاصر.">
+  <meta name="description" content="FLEURÉ — تنسيقات زهور استثنائية، تُصنع بعناية لتبقى في الذاكرة.">
   <meta name="theme-color" content="#f7f3ed">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,256 +20,208 @@
 
   <!-- Announcement -->
   <div class="announcement">
-    <span>تنسيقات زهرية مختارة بعناية</span>
-    <span class="announcement-separator"></span>
-    <span>FLEURÉ FLORAL ATELIER</span>
+    <p>FLEURÉ — Flowers, thoughtfully arranged</p>
   </div>
 
   <!-- Header -->
   <header class="site-header">
-
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="فتح القائمة"
-      aria-expanded="false"
-    >
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
       <span></span>
       <span></span>
     </button>
 
-    <nav class="main-nav" id="navLinks">
+    <nav class="nav-links" id="navLinks">
       <a href="#story">حكايتنا</a>
-      <a href="#shop">المجموعات</a>
+      <a href="#shop">تشكيلة الزهور</a>
       <a href="#custom">تنسيق خاص</a>
     </nav>
 
     <a class="wordmark" href="#" aria-label="FLEURÉ الصفحة الرئيسية">
-      <span>FLEURÉ</span>
-      <small>FLORAL ATELIER</small>
+      <span class="wordmark-main">FLEURÉ</span>
+      <span class="wordmark-sub">FLORAL ATELIER</span>
     </a>
 
-    <div class="header-tools">
-      <a class="header-shop-link" href="#shop">اكتشف المجموعة</a>
-
-      <button class="cart-trigger" id="cartOpen" type="button">
-        <span id="cartCount">0</span>
-        <strong>السلة</strong>
-      </button>
-    </div>
-
+    <button class="cart-open" id="cartOpen" aria-label="فتح السلة">
+      <span>السلة</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
   </header>
 
   <main>
 
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Cinematic floral opening -->
+    <section class="hero" id="home">
 
-      <div class="hero-image-wrap" id="heroVisual">
+      <div class="hero-image-wrap">
 
-        <!-- Three.js canvas will be mounted inside this container -->
+        <!-- Real photograph fallback -->
+        <img
+          class="hero-image"
+          id="heroFallback"
+          src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90"
+          alt="تنسيق زهور طبيعي بألوان هادئة"
+          fetchpriority="high"
+        >
+
+        <!-- Three.js scene will be mounted here -->
         <div
           class="hero-3d"
           id="flower3d"
-          aria-label="مجسم ثلاثي الأبعاد لباقة زهور"
+          aria-label="مشهد زهور متحركة"
         ></div>
 
-        <!-- Fallback image if WebGL is unavailable -->
-        <img
-          class="hero-image"
-          src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=90"
-          alt="تنسيق زهور طبيعي بألوان هادئة"
-        >
+        <!-- Falling real-petal photo layers -->
+        <div class="petal-scene" id="petalScene" aria-hidden="true">
+          <div class="petal petal-one"></div>
+          <div class="petal petal-two"></div>
+          <div class="petal petal-three"></div>
+          <div class="petal petal-four"></div>
+          <div class="petal petal-five"></div>
+          <div class="petal petal-six"></div>
+          <div class="petal petal-seven"></div>
+          <div class="petal petal-eight"></div>
+        </div>
+
+        <!-- Main real bouquet photograph -->
+        <div class="hero-bouquet" id="heroBouquet">
+          <img
+            src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=90"
+            alt="باقة زهور فاخرة"
+            loading="eager"
+          >
+        </div>
 
         <div class="hero-image-shade"></div>
 
         <div class="hero-image-caption">
-          <span>FLORAL OBJECTS</span>
-          <span>COLLECTION 01</span>
+          <span>THE ART OF FLOWERS</span>
+          <span>EST. FLEURÉ</span>
         </div>
 
       </div>
 
       <div class="hero-content">
-
-        <p class="eyebrow">THE ART OF FLOWERS</p>
+        <span class="eyebrow">FLORAL ATELIER</span>
 
         <h1>
-          للجمال<br>
-          لغة تشبه <em>الزهور</em>
+          الجمال الذي<br>
+          <em>يُهدى.</em>
         </h1>
 
-        <p class="hero-description">
-          نختار أجمل التفاصيل الطبيعية ونحوّلها إلى تنسيقات
-          تحمل إحساساً خاصاً، وتبقى في الذاكرة.
-        </p>
-
-        <a class="button button-dark" href="#shop">
-          اكتشف التشكيلة
-        </a>
-
-        <div class="hero-footnote">
-          <span class="footnote-rule"></span>
-          <span>صُنعت التفاصيل بحب</span>
-        </div>
-
-      </div>
-
-      <div class="hero-index">
-        01 <span>/</span> 03
-      </div>
-
-    </section>
-
-    <!-- Story -->
-    <section class="intro section-shell" id="story">
-
-      <div class="intro-label">
-        <span>OUR PHILOSOPHY</span>
-        <span>01 — THE ATELIER</span>
-      </div>
-
-      <div class="intro-main">
-
-        <p class="intro-lead">
-          ليست الزهور مجرد هدية،
-          بل <em>لغة</em> تعبّر عن أشياء
+        <p>
+          زهور مختارة بعناية، وتنسيقات تحمل مشاعر
           لا تحتاج إلى كلمات.
         </p>
 
-        <div class="intro-aside">
-          <p>
-            في فلوريه نؤمن أن لكل زهرة حضورها الخاص،
-            ولكل تنسيق حكاية تبدأ من اختيار التفاصيل
-            وتنتهي بلحظة لا تُنسى.
-          </p>
+        <a href="#shop" class="primary-button">
+          اكتشف التشكيلة
+        </a>
 
-          <span>FLEURÉ — EST. WITH LOVE</span>
+        <div class="hero-index">
+          <span>01</span>
+          <span class="hero-index-line"></span>
+          <span>FLEURÉ COLLECTION</span>
         </div>
-
       </div>
 
     </section>
 
-    <!-- Shop -->
-    <section class="shop section-shell" id="shop">
-
-      <div class="section-topline">
-        <span>THE COLLECTION</span>
-        <span>اختيارات من عالم الزهور</span>
+    <!-- Brand story -->
+    <section class="intro-section" id="story">
+      <div class="intro-label">
+        <span>01 / OUR PHILOSOPHY</span>
       </div>
 
-      <div class="section-heading">
+      <div class="intro-content">
+        <p class="intro-small">A FLOWER IS NEVER JUST A FLOWER</p>
 
+        <h2>
+          لكل زهرة حكاية،<br>
+          ولكل مناسبة <em>إحساس.</em>
+        </h2>
+
+        <p class="intro-description">
+          في FLEURÉ نؤمن أن التفاصيل الصغيرة تصنع
+          أجمل اللحظات. لذلك نختار زهورنا بعناية،
+          وننسّق كل باقة لتكون هدية لا تُنسى.
+        </p>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop-section" id="shop">
+
+      <div class="section-heading">
         <div>
-          <p class="eyebrow">CURATED FLOWERS</p>
-          <h2>تشكيلة <em>فلوريه</em></h2>
+          <span class="eyebrow">THE COLLECTION</span>
+          <h2>تشكيلة <em>FLEURÉ</em></h2>
         </div>
 
-        <p class="section-description">
-          باقات مختارة بعناية، بتفاصيل بسيطة
-          وأناقة طبيعية.
-        </p>
-
+        <p>تنسيقات صُممت لتعبّر عنك.</p>
       </div>
 
       <div class="filters" id="filters">
-
-        <button class="filter active" type="button" data-filter="all">
-          جميع الباقات
-        </button>
-
-        <button class="filter" type="button" data-filter="roses">
-          الورد الجوري
-        </button>
-
-        <button class="filter" type="button" data-filter="tulips">
-          التوليب
-        </button>
-
-        <button class="filter" type="button" data-filter="mixed">
-          تنسيقات متنوعة
-        </button>
-
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="roses">الجوري</button>
+        <button class="filter-btn" data-filter="tulips">التوليب</button>
+        <button class="filter-btn" data-filter="mixed">تشكيلات متنوعة</button>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
 
     </section>
 
-    <!-- Custom bouquet -->
+    <!-- Custom arrangements -->
     <section class="custom-section" id="custom">
 
-      <div class="custom-photo">
+      <div class="custom-image">
         <img
-          src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1200&q=85"
-          alt="تنسيق زهور فاخر"
+          src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1400&q=85"
+          alt="تنسيق زهور طبيعي"
           loading="lazy"
         >
-
-        <span class="photo-index">MADE TO BE YOURS</span>
       </div>
 
-      <div class="custom-copy">
-
-        <p class="eyebrow">A PERSONAL TOUCH</p>
+      <div class="custom-content">
+        <span class="eyebrow">MADE FOR YOU</span>
 
         <h2>
           باقتك<br>
-          <em>بأسلوبك</em>
+          <em>كما تتخيلها.</em>
         </h2>
 
         <p>
-          لكل مناسبة إحساسها الخاص. أخبرنا عن فكرتك،
-          ودع تفاصيل الزهور تعبّر عنها بطريقتك.
+          لكل شخص ذوقه الخاص. أخبرنا عن مناسبتك
+          والألوان التي تحبها، ودعنا نصنع لك تنسيقًا
+          يحمل طابعك.
         </p>
 
-        <a class="button button-light" href="mailto:hello@fleure.example">
-          اطلب تنسيقاً خاصاً
+        <a href="mailto:hello@fleure.example" class="text-link">
+          اطلب تنسيقًا خاصًا
         </a>
-
       </div>
 
     </section>
 
     <!-- Details -->
-    <section class="details-section section-shell">
+    <section class="details-section">
 
-      <div class="section-topline">
-        <span>THE FLEURÉ EXPERIENCE</span>
-        <span>تفاصيل نهتم بها</span>
+      <div class="detail-item">
+        <span class="detail-number">01</span>
+        <h3>اختيار بعناية</h3>
+        <p>زهور مختارة وتنسيقات مدروسة.</p>
       </div>
 
-      <div class="details-grid">
+      <div class="detail-item">
+        <span class="detail-number">02</span>
+        <h3>تغليف أنيق</h3>
+        <p>تفاصيل تغليف تليق بكل مناسبة.</p>
+      </div>
 
-        <article>
-          <span class="detail-number">01</span>
-          <h3>اختيار بعناية</h3>
-          <p>
-            نختار الزهور بتأنٍ لنحافظ على جمالها
-            وتناسق ألوانها.
-          </p>
-        </article>
-
-        <article>
-          <span class="detail-number">02</span>
-          <h3>تنسيق فني</h3>
-          <p>
-            نهتم بالتفاصيل الصغيرة التي تمنح
-            كل باقة شخصيتها الخاصة.
-          </p>
-        </article>
-
-        <article>
-          <span class="detail-number">03</span>
-          <h3>تغليف أنيق</h3>
-          <p>
-            لمسات نهائية هادئة تجعل تجربة
-            الإهداء أكثر تميزاً.
-          </p>
-        </article>
-
+      <div class="detail-item">
+        <span class="detail-number">03</span>
+        <h3>هدية بمعنى</h3>
+        <p>كل باقة تحمل إحساسًا مختلفًا.</p>
       </div>
 
     </section>
@@ -281,22 +232,19 @@
   <footer class="site-footer">
 
     <div class="footer-main">
+      <a class="footer-logo" href="#">FLEURÉ</a>
+      <p>Flowers, thoughtfully arranged.</p>
+    </div>
 
-      <a class="wordmark footer-wordmark" href="#">
-        <span>FLEURÉ</span>
-        <small>FLORAL ATELIER</small>
-      </a>
-
-      <p>الجمال يبدأ من التفاصيل.</p>
-
-      <a class="footer-contact" href="mailto:hello@fleure.example">
-        تواصل معنا
-      </a>
-
+    <div class="footer-links">
+      <a href="#story">عن FLEURÉ</a>
+      <a href="#shop">التشكيلة</a>
+      <a href="#custom">التنسيقات الخاصة</a>
+      <a href="mailto:hello@fleure.example">تواصل معنا</a>
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 FLEURÉ FLORAL ATELIER</span>
+      <span>© 2026 FLEURÉ. ALL RIGHTS RESERVED.</span>
       <span>MADE WITH CARE</span>
     </div>
 
@@ -306,146 +254,102 @@
   <div class="overlay" id="overlay"></div>
 
   <!-- Cart Drawer -->
-  <aside
-    class="cart-drawer"
-    id="cartDrawer"
-    aria-hidden="true"
-    aria-label="سلة المشتريات"
-  >
+  <aside class="cart-drawer" id="cartDrawer">
 
-    <div class="drawer-header">
-
+    <div class="cart-header">
       <div>
-        <p class="eyebrow">YOUR SELECTION</p>
-        <h2>سلة المشتريات</h2>
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h2>سلة التسوق</h2>
       </div>
 
-      <button
-        class="close-button"
-        id="cartClose"
-        type="button"
-        aria-label="إغلاق السلة"
-      >
-        ×
-      </button>
-
+      <button id="cartClose" aria-label="إغلاق السلة">×</button>
     </div>
 
     <div class="cart-items" id="cartItems"></div>
 
     <div class="cart-footer">
-
-      <div class="total-line">
+      <div class="cart-total">
         <span>الإجمالي</span>
         <strong id="cartTotal">0 ر.س</strong>
       </div>
 
-      <button
-        class="button button-dark checkout-button"
-        id="checkoutOpen"
-        type="button"
-      >
+      <button class="checkout-button" id="checkoutOpen">
         إتمام الطلب
       </button>
-
-      <p>سيتم تأكيد تفاصيل الطلب عبر واتساب.</p>
-
     </div>
 
   </aside>
 
   <!-- Checkout Modal -->
-  <div class="modal-wrap" id="checkoutModal">
+  <div class="checkout-modal" id="checkoutModal">
 
-    <div class="checkout-modal">
+    <div class="checkout-panel">
 
-      <button
-        class="close-button modal-close"
-        id="modalClose"
-        type="button"
-        aria-label="إغلاق"
-      >
-        ×
-      </button>
+      <div class="checkout-header">
+        <div>
+          <span class="eyebrow">ALMOST YOURS</span>
+          <h2>تفاصيل التوصيل</h2>
+        </div>
 
-      <p class="eyebrow">COMPLETE YOUR ORDER</p>
-
-      <h2>تفاصيل <em>طلبك</em></h2>
-
-      <p class="modal-intro">
-        أدخل معلوماتك لإرسال الطلب عبر واتساب.
-      </p>
+        <button id="modalClose" aria-label="إغلاق">×</button>
+      </div>
 
       <form id="checkoutForm">
 
-        <label>
-          الاسم الكامل
-          <input
-            type="text"
-            name="name"
-            placeholder="الاسم"
-            required
-          >
-        </label>
-
-        <label>
-          رقم الجوال
-          <input
-            type="tel"
-            name="phone"
-            placeholder="05XXXXXXXX"
-            required
-          >
-        </label>
-
-        <label>
-          المدينة
-          <input
-            type="text"
-            name="city"
-            placeholder="المدينة"
-            required
-          >
-        </label>
-
-        <label>
-          العنوان بالتفصيل
-          <textarea
-            name="address"
-            rows="3"
-            placeholder="الحي والشارع وأي تفاصيل تساعد في الوصول"
-            required
-          ></textarea>
-        </label>
-
-        <label>
-          ملاحظة الهدية
-          <textarea
-            name="note"
-            rows="2"
-            placeholder="اكتب ملاحظتك إن وجدت"
-          ></textarea>
-        </label>
-
-        <button
-          class="button button-dark submit-order"
-          type="submit"
+        <label for="customerName">الاسم</label>
+        <input
+          type="text"
+          id="customerName"
+          name="name"
+          placeholder="الاسم الكامل"
+          required
         >
+
+        <label for="customerPhone">رقم الجوال</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          name="phone"
+          placeholder="05xxxxxxxx"
+          required
+        >
+
+        <label for="customerCity">المدينة</label>
+        <input
+          type="text"
+          id="customerCity"
+          name="city"
+          placeholder="المدينة"
+          required
+        >
+
+        <label for="customerAddress">العنوان</label>
+        <textarea
+          id="customerAddress"
+          name="address"
+          placeholder="الحي، الشارع، تفاصيل الموقع"
+          required
+        ></textarea>
+
+        <label for="customerNote">ملاحظة إضافية</label>
+        <textarea
+          id="customerNote"
+          name="note"
+          placeholder="رسالة الإهداء أو أي تفاصيل إضافية"
+        ></textarea>
+
+        <button type="submit" class="checkout-button">
           إرسال الطلب عبر واتساب
         </button>
 
       </form>
-
-      <p class="form-note">
-        لن يتم إرسال الطلب قبل فتح واتساب ومراجعة الرسالة.
-      </p>
 
     </div>
 
   </div>
 
   <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast"></div>
 
   <script type="module" src="app.js"></script>
 
