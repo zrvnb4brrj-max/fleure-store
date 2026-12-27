@@ -136,8 +136,26 @@ $("customWhatsApp").onclick = e => {
 
 renderProducts();
 renderCart();
+
+// بدء الموقع من أعلى الصفحة دائمًا
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+if (window.location.hash) {
+  history.replaceState(
+    null,
+    "",
+    window.location.pathname + window.location.search
+  );
+}
+
+window.scrollTo(0, 0);
+
 document.body.classList.add("no-scroll");
+
 setTimeout(() => {
+  window.scrollTo(0, 0);
   $("intro").classList.add("is-finished");
   $("siteShell").classList.add("is-visible");
   lock(false);
